@@ -1,0 +1,6 @@
+{
+  "name": "Teni Fashion Styles (TFS)",
+  "description": "Stylish, comfortable, and quality clothing for both men and women from Ibadan, Oyo State, Nigeria — Look Good, Feel Confident.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,586 @@
+{
+  "entities": {
+    "Collection": {
+      "title": "Collection",
+      "description": "A Teni Fashion Styles product collection such as Plain Joggers or Sticker Jorts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-z0-9-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "basePrice": {
+          "type": "number",
+          "description": "Starting price in Nigerian Naira"
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "coverImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "videos": {
+          "type": "array",
+          "description": "Optional list of MP4/WebM/MOV showcase video paths"
+        },
+        "badge": {
+          "type": "string",
+          "enum": ["New Arrivals", "Best Seller", "Low Stock", null]
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "slug", "name", "basePrice", "tagline", "description", "coverImage", "badge", "featured", "createdAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "An individual clothing item or style variant within a TFS collection.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "collectionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "price": {
+          "type": "number",
+          "description": "Unit price in Nigerian Naira"
+        },
+        "images": {
+          "type": "array",
+          "description": "List of product image URLs (1 to 12)"
+        },
+        "videos": {
+          "type": "array",
+          "description": "Optional list of MP4/WebM/MOV video clip URLs"
+        },
+        "sizes": {
+          "type": "array",
+          "description": "Available sizes such as S, M, L, XL, XXL"
+        },
+        "colorway": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "stockCount": {
+          "type": "integer"
+        },
+        "badge": {
+          "type": "string",
+          "enum": ["New Arrivals", "Best Seller", "Low Stock", null]
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "fitNotes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "reactions": {
+          "type": "object",
+          "description": "Counts for fire, love, drip, and clean reactions"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "collectionId", "name", "price", "images", "sizes", "colorway", "stockCount", "badge", "description", "fitNotes", "reactions", "createdAt"]
+    },
+    "ProductComment": {
+      "title": "ProductComment",
+      "description": "Public customer comment and optional reaction on a product.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "text": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 600
+        },
+        "reaction": {
+          "type": "string",
+          "enum": ["fire", "love", "drip", "clean", null]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "hidden"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "productId", "authorName", "text", "status", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer purchase order containing recipient PII, selected delivery fee, and items.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 24,
+          "pattern": "^TFS-[0-9A-Za-z]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "whatsappPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "deliveryOption": {
+          "type": "string",
+          "enum": ["pickup_ibadan", "delivery_ibadan", "delivery_outside_ibadan"]
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["bank_transfer", "pay_on_delivery", "whatsapp_concierge"]
+        },
+        "items": {
+          "type": "array",
+          "description": "Line items ordered (1 to 50)"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["Pending", "Awaiting Transfer", "Paid", "Refunded"]
+        },
+        "shippingStatus": {
+          "type": "string",
+          "enum": ["Processing", "Packed in Ibadan", "Dispatched", "Delivered"]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "orderNumber", "customerName", "whatsappPhone", "deliveryAddress", "deliveryOption", "deliveryFee", "paymentMethod", "items", "subtotal", "total", "paymentStatus", "shippingStatus", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified customer review displayed on the home page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "itemPurchased": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 500
+        },
+        "rating": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["approved", "hidden"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "customerName", "location", "itemPurchased", "quote", "rating", "status", "createdAt"]
+    },
+    "NewsletterSubscriber": {
+      "title": "NewsletterSubscriber",
+      "description": "Customer WhatsApp number subscribed to TFS drop alerts.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "whatsappNumber", "createdAt"]
+    },
+    "AffiliateApplication": {
+      "title": "AffiliateApplication",
+      "description": "Application submitted by prospective brand affiliates and campus ambassadors.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "socialHandle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "platform": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "audienceNote": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "declined"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "fullName", "whatsappNumber", "socialHandle", "platform", "audienceNote", "status", "createdAt"]
+    },
+    "PartnerInquiry": {
+      "title": "PartnerInquiry",
+      "description": "Business partnership or wholesale inquiry submitted to TFS.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "organizationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "contactName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "emailOrPhone": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "partnershipType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "proposal": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 1000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "reviewed"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "organizationName", "contactName", "emailOrPhone", "partnershipType", "proposal", "status", "createdAt"]
+    },
+    "ContactMessage": {
+      "title": "ContactMessage",
+      "description": "Direct support message from the Contact Us page.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 120
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "message": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 1000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "name", "contact", "subject", "message", "createdAt"]
+    },
+    "AdminRole": {
+      "title": "AdminRole",
+      "description": "Allowlisted admin UID entry for RBAC lookup.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "EmailSubscriber": {
+      "title": "EmailSubscriber",
+      "description": "Customer Gmail/email opt-in for TFS VIP drop list.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "name": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "uid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "source": {
+          "type": "string",
+          "enum": ["google_signin", "email_form"]
+        },
+        "subscribed": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "email", "source", "subscribed", "createdAt"]
+    },
+    "DeviceNotification": {
+      "title": "DeviceNotification",
+      "description": "Lightweight non-PII push notification broadcast from admins to installed PWA and browser subscribers.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 100
+        },
+        "body": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 260
+        },
+        "category": {
+          "type": "string",
+          "enum": ["new_arrival", "restock", "promo", "announcement"]
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "sentBy": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "body", "category", "url", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/collections/{collectionId}": {
+      "schema": { "$ref": "#/entities/Collection" },
+      "description": "Public storefront fashion collections managed by admins."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public storefront products and variants managed by admins with strictly bounded reaction updates."
+    },
+    "/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/ProductComment" },
+      "description": "Product comments; public reads restricted to approved comments, full moderation by admins."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders containing PII; write-only creation for checkout and read/update/delete restricted exclusively to admins."
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Customer reviews; public reads restricted to approved reviews."
+    },
+    "/newsletterSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/NewsletterSubscriber" },
+      "description": "WhatsApp subscriber phone numbers; write-only creation for visitors, reads restricted to admins."
+    },
+    "/affiliateApplications/{applicationId}": {
+      "schema": { "$ref": "#/entities/AffiliateApplication" },
+      "description": "Affiliate applications containing PII; write-only creation for applicants, read/moderate restricted to admins."
+    },
+    "/partnerInquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/PartnerInquiry" },
+      "description": "Partner inquiries containing PII; write-only creation for partners, read/moderate restricted to admins."
+    },
+    "/contactMessages/{messageId}": {
+      "schema": { "$ref": "#/entities/ContactMessage" },
+      "description": "Contact form messages containing PII; write-only creation for visitors, reads restricted to admins."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRole" },
+      "description": "Trusted admin UID registry; read by self only, never writable by clients."
+    },
+    "/emailSubscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/EmailSubscriber" },
+      "description": "Customer Gmail/email opt-ins; private PII readable by self (by UID) or admins only."
+    },
+    "/deviceNotifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/DeviceNotification" },
+      "description": "Public non-PII store drop alerts published by admins for PWA device notifications."
+    }
+  }
+}
